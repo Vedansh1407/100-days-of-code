@@ -1,47 +1,40 @@
 #include <stdio.h>
 
-int findBound(int nums[], int n, int target, int isFirst) {
-    int low = 0, high = n - 1, result = -1;
+int findCeilIndex(int arr[], int n, int x) {
+    int low = 0, high = n - 1;
+    int ceilIndex = -1;
 
     while (low <= high) {
         int mid = low + (high - low) / 2;
 
-        if (nums[mid] == target) {
-            result = mid; // Record potential answer
-            if (isFirst) {
-                high = mid - 1; // Keep searching left for the first occurrence
-            } else {
-                low = mid + 1;  // Keep searching right for the last occurrence
-            }
-        } else if (nums[mid] < target) {
-            low = mid + 1;
+        if (arr[mid] >= x) {
+            ceilIndex = mid; // Potential ceil found
+            high = mid - 1;  // Search left for a smaller value or first occurrence
         } else {
-            high = mid - 1;
+            low = mid + 1;   // Value is too small, search right
         }
     }
 
-    return result;
+    return ceilIndex;
 }
 
 int main(void) {
-    int n, target;
+    int n, x;
 
     printf("Enter array size: ");
     scanf("%d", &n);
 
-    int nums[n];
+    int arr[n];
     printf("Enter %d sorted elements: ", n);
     for (int i = 0; i < n; i++) {
-        scanf("%d", &nums[i]);
+        scanf("%d", &arr[i]);
     }
 
-    printf("Enter target: ");
-    scanf("%d", &target);
+    printf("Enter x: ");
+    scanf("%d", &x);
 
-    int first = findBound(nums, n, target, 1);
-    int last = findBound(nums, n, target, 0);
-
-    printf("%d, %d\n", first, last);
+    int index = findCeilIndex(arr, n, x);
+    printf("%d\n", index);
 
     return 0;
 }
